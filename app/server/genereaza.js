@@ -1,5 +1,4 @@
-// Adauga 200 000 de destinatii in baza de date, pentru exercitiul 5.
-// Se ruleaza o singura data: node --env-file=.env genereaza.js
+
 import { pool } from './db.js'
 
 const ORASE = ['Alba', 'Arad', 'Bacau', 'Baia', 'Bistrita', 'Botosani', 'Brad', 'Buzau',

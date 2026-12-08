@@ -11,7 +11,7 @@ export async function getStatistici(prag, tara) {
   const response = await fetch(adresa)
 
   if (!response.ok) {
-    throw new Error(`Serverul a răspuns cu ${response.status}`)
+    throw new Error(`Serverul a raspuns cu ${response.status}`)
   }
 
   return response.json()

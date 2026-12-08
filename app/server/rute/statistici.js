@@ -8,7 +8,7 @@ router.get('/', async (req, res) => {
   const tara = req.query.tara ?? ''
 
   if (!Number.isInteger(prag) || prag < 1) {
-    return res.status(400).json({ eroare: 'Pragul trebuie să fie un întreg pozitiv.' })
+    return res.status(400).json({ eroare: 'Pragul trebuie sa fie un intreg pozitiv.' })
   }
 
   let sql = `SELECT COUNT(*) AS destinatii, COALESCE(SUM(zile), 0) AS zile

@@ -7,16 +7,16 @@ function valideaza(valori) {
   const erori = {}
 
   if (valori.oras.trim().length < 2) {
-    erori.oras = 'Orașul are cel puțin două caractere.'
+    erori.oras = 'Orasul are cel putin doua caractere.'
   }
 
   if (valori.tara.trim() === '') {
-    erori.tara = 'Țara este obligatorie.'
+    erori.tara = 'Tara este obligatorie.'
   }
 
   const zile = Number(valori.zile)
   if (valori.zile === '' || !Number.isInteger(zile) || zile < 1 || zile > 30) {
-    erori.zile = 'Numărul de zile este între 1 și 30.'
+    erori.zile = 'Numarul de zile este intre 1 si 30.'
   }
 
   return erori
@@ -58,7 +58,7 @@ export default function FormularDestinatie({ onAdd, seTrimite }) {
       <div className="camp">
         <input
           name="oras"
-          placeholder="Oraș"
+          placeholder="Oras"
           value={valori.oras}
           onChange={handleChange}
           className={erori.oras ? 'invalid' : ''}
@@ -69,7 +69,7 @@ export default function FormularDestinatie({ onAdd, seTrimite }) {
       <div className="camp">
         <input
           name="tara"
-          placeholder="Țară"
+          placeholder="Tara"
           value={valori.tara}
           onChange={handleChange}
           className={erori.tara ? 'invalid' : ''}
@@ -90,7 +90,7 @@ export default function FormularDestinatie({ onAdd, seTrimite }) {
       </div>
 
       <button type="submit" disabled={seTrimite}>
-        {seTrimite ? 'Se trimite...' : 'Adaugă'}
+        {seTrimite ? 'Se trimite...' : 'Adauga'}
       </button>
     </form>
   )

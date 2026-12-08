@@ -4,6 +4,8 @@ import { pool } from './db.js'
 import { jurnal } from './jurnal.js'
 import statistici from './rute/statistici.js'
 import raportJurnal from './rute/jurnal.js'
+import auth from './rute/auth.js'
+import { cereToken } from './autentificare.js'
 
 const app = express()
 
@@ -45,7 +47,7 @@ app.get('/api/destinatii/caut', async (req, res) => {
 })
 
 // Ex. 2: adaugarea unei destinatii, validata din nou pe server
-app.post('/api/destinatii', async (req, res) => {
+app.post('/api/destinatii', cereToken, async (req, res) => {
   const { oras, tara, zile } = req.body
 
   const textValid = (v) => typeof v === 'string' && v.trim() !== ''
@@ -69,7 +71,7 @@ app.post('/api/destinatii', async (req, res) => {
 })
 
 // Ex. 3a: marcarea ca vizitat; 404 daca nu exista randul
-app.patch('/api/destinatii/:id', async (req, res) => {
+app.patch('/api/destinatii/:id', cereToken, async (req, res) => {
   const id = Number(req.params.id)
   const vizitat = req.body.vizitat
 
@@ -83,7 +85,7 @@ app.patch('/api/destinatii/:id', async (req, res) => {
   )
 
   if (rezultat.affectedRows === 0) {
-    return res.status(404).json({ eroare: 'Destinația nu există.' })
+    return res.status(404).json({ eroare: 'Destinatia nu exista.' })
   }
 
   const [randuri] = await pool.query(
@@ -94,6 +96,22 @@ app.patch('/api/destinatii/:id', async (req, res) => {
   res.json(pentruClient(randuri[0]))
 })
 
+app.delete('/api/destinatii/:id', cereToken, async (req, res) => {
+  const id = Number(req.params.id)
+
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ eroare: 'Date invalide.' })
+  }
+
+  const [rezultat] = await pool.query('DELETE FROM destinatii WHERE id = ?', [id])
+
+  if (rezultat.affectedRows === 0) {
+    return res.status(404).json({ eroare: 'Destinatia nu exista.' })
+  }
+
+  res.status(204).end()
+})
+
 // Ex. 1c: ruta temporara de ecou, pentru punctul 1 al fisei
 app.all('/api/ecou/:id', (req, res) => {
   res.json({ params: req.params, query: req.query, body: req.body })
@@ -102,6 +120,7 @@ app.all('/api/ecou/:id', (req, res) => {
 // Ex. 3c si 4b: routerele din fisiere separate
 app.use('/api/statistici', statistici)
 app.use('/api/jurnal', raportJurnal)
+app.use('/api/auth', auth)
 
 const port = Number(process.env.PORT) || 3000
 app.listen(port, () => {

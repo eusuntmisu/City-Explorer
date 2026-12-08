@@ -35,7 +35,7 @@ export default function PanouStatistici() {
     <section className="panou">
       <h2>Statistici</h2>
       <label>
-        Cel puțin{' '}
+        Cel putin{' '}
         <input
           type="number"
           value={prag}
@@ -44,7 +44,7 @@ export default function PanouStatistici() {
         zile
       </label>{' '}
       <label>
-        Țara{' '}
+        Tara{' '}
         <input
           placeholder="toate"
           value={tara}
@@ -53,13 +53,13 @@ export default function PanouStatistici() {
       </label>
 
       {eroare && <p className="stare eroare">Statistici indisponibile: {eroare}</p>}
-      {!eroare && date === null && <p className="stare">Se încarcă statisticile...</p>}
+      {!eroare && date === null && <p className="stare">Se incarca statisticile...</p>}
       {!eroare && date !== null && date.destinatii === 0 && (
-        <p className="gol">Nicio destinație cu cel puțin {prag} zile.</p>
+        <p className="gol">Nicio destinatie cu cel putin {prag} zile.</p>
       )}
       {!eroare && date !== null && date.destinatii > 0 && (
         <ul>
-          <li>Destinații: {date.destinatii}</li>
+          <li>Destinatii: {date.destinatii}</li>
           <li>Total zile: {date.zile}</li>
           <li>Media: {date.medie} zile</li>
         </ul>
